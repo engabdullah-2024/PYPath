@@ -1,13 +1,8 @@
-import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { Button3D } from '../../components/Button3D';
-import { Bolt, Flame, Gem, Target } from '../../components/Icons';
+import { Bolt, Flame, Gear, Gem, Target } from '../../components/Icons';
 import { ProgressBar } from '../../components/ProgressBar';
-import { RestartSheet } from '../../components/RestartSheet';
-import { Coily } from '../../components/Coily';
-import { useFeedback } from '../../audio/feedback';
 import { unitColors, units } from '../../content';
 import { dayKey, visibleStreak } from '../../engine/progress';
 import { useProgress } from '../../store/progress';
@@ -28,20 +23,6 @@ export default function Profile() {
   const done = new Set(p.completedLessons);
   const totalLessons = units.reduce((n, u) => n + u.lessons.length, 0);
 
-  const cue = useFeedback();
-  const [askRestart, setAskRestart] = useState(false);
-  const restart = () => {
-    setAskRestart(false);
-    p.restart();
-    cue('tap');
-    router.navigate('/');
-  };
-  const eraseAll = () =>
-    Alert.alert('Delete all data?', 'This removes your name, settings and all progress from this phone, then starts setup again.', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete', style: 'destructive', onPress: () => { p.reset(); router.replace('/onboarding'); } },
-    ]);
-
   return (
     <SafeAreaView edges={['top']} style={[styles.flex, { backgroundColor: t.bg }]}>
       <ScrollView contentContainerStyle={styles.body}>
@@ -53,6 +34,15 @@ export default function Profile() {
             <Text style={[styles.name, { color: t.ink }]} numberOfLines={1}>{p.nickname}</Text>
             <Text style={[styles.muted, { color: t.muted }]}>{done.size} of {totalLessons} lessons finished</Text>
           </View>
+          <Pressable
+            onPress={() => router.push('/settings')}
+            hitSlop={10}
+            accessibilityRole="button"
+            accessibilityLabel="Settings"
+            style={({ pressed }) => [styles.gear, { borderColor: t.line, backgroundColor: t.surface, borderBottomWidth: pressed ? 2 : 4 }]}
+          >
+            <Gear size={24} color={t.muted} hole={t.surface} />
+          </Pressable>
         </View>
 
         <Text style={[styles.h2, { color: t.ink }]}>Statistics</Text>
@@ -98,33 +88,7 @@ export default function Profile() {
           })}
         </View>
 
-        <Text style={[styles.h2, { color: t.ink }]}>Settings</Text>
-        <View style={[styles.card, { backgroundColor: t.surface, borderColor: t.line, paddingVertical: 6 }]}>
-          <Toggle label="Sound effects" value={p.sfx} onChange={(v) => p.setSetting('sfx', v)} />
-          <Toggle label="Lesson music" value={p.music} onChange={(v) => p.setSetting('music', v)} />
-          <Toggle label="Vibration" value={p.haptics} onChange={(v) => p.setSetting('haptics', v)} last />
-        </View>
-
-        <Text style={[styles.h2, { color: t.ink }]}>Start over</Text>
-        <View style={[styles.card, { backgroundColor: t.surface, borderColor: t.line }]}>
-          <View style={styles.restartRow}>
-            <Coily mood="idle" size={64} />
-            <Text style={[styles.restartTxt, { color: t.muted }]}>
-              Want a fresh start? Restart the course from lesson 1. Your name and settings stay.
-            </Text>
-          </View>
-          <Button3D label="Restart course" variant="danger" onPress={() => { cue('tap'); setAskRestart(true); }} />
-          <Button3D label="Delete all data" variant="ghost" compact onPress={eraseAll} />
-        </View>
       </ScrollView>
-      <RestartSheet
-        visible={askRestart}
-        xp={p.xp}
-        lessons={done.size}
-        streak={visibleStreak(p, now)}
-        onCancel={() => setAskRestart(false)}
-        onConfirm={restart}
-      />
     </SafeAreaView>
   );
 }
@@ -142,20 +106,11 @@ function Stat({ icon, value, label }: { icon: React.ReactNode; value: number; la
   );
 }
 
-function Toggle({ label, value, onChange, last }: { label: string; value: boolean; onChange: (v: boolean) => void; last?: boolean }) {
-  const t = useTheme();
-  return (
-    <View style={[styles.toggle, !last && { borderBottomWidth: 2, borderBottomColor: t.line }]}>
-      <Text style={[styles.unit, { color: t.ink }]}>{label}</Text>
-      <Switch value={value} onValueChange={onChange} trackColor={{ true: t.primary, false: t.line }} thumbColor="#fff" accessibilityLabel={label} />
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   body: { padding: 16, gap: 14, paddingBottom: 40 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 6 },
+  gear: { width: 46, height: 46, borderRadius: 14, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   avatar: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 5 },
   avatarTxt: { fontFamily: font.black, fontSize: 32, color: '#fff' },
   name: { fontFamily: font.black, fontSize: 26, letterSpacing: -0.4 },
@@ -173,7 +128,4 @@ const styles = StyleSheet.create({
   colTrack: { flex: 1, width: '70%', borderRadius: 8, justifyContent: 'flex-end', overflow: 'hidden' },
   colLbl: { fontFamily: font.bold, fontSize: 12 },
   unit: { fontFamily: font.bold, fontSize: 16, flexShrink: 1 },
-  restartRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  restartTxt: { flex: 1, fontFamily: font.regular, fontSize: 15, lineHeight: 21 },
-  toggle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 10 },
 });

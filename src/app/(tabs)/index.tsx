@@ -25,7 +25,7 @@ export default function PathScreen() {
   const scroll = useRef<ScrollViewInstance>(null);
   const unitY = useRef<Record<string, number>>({});
   const nodeY = useRef<Record<string, number>>({});
-  const scrolled = useRef(false);
+  const scrolledFor = useRef<string | null>(null);
   const currentId = lessonOrder.find((id) => statuses[id] === 'current') ?? null;
 
   useFocusEffect(
@@ -36,14 +36,22 @@ export default function PathScreen() {
   );
 
   const tryScroll = () => {
-    if (scrolled.current || !currentId) return;
+    if (!currentId || scrolledFor.current === currentId) return;
     const unitId = currentId.split('-')[0];
     const uy = unitY.current[unitId];
     const ny = nodeY.current[currentId];
     if (uy === undefined || ny === undefined) return;
-    scrolled.current = true;
-    requestAnimationFrame(() => scroll.current?.scrollTo({ y: Math.max(0, uy + ny - 220), animated: false }));
+    const first = scrolledFor.current === null;
+    scrolledFor.current = currentId;
+    requestAnimationFrame(() => scroll.current?.scrollTo({ y: Math.max(0, uy - 8), animated: !first }));
   };
+
+  // after finishing or restarting, bring the new current lesson into view
+  useEffect(() => {
+    tryScroll();
+    // tryScroll reads layout refs only; re-run when the current lesson changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentId]);
 
   const totalDone = progress.completedLessons.filter((id) => lessonOrder.includes(id)).length;
 

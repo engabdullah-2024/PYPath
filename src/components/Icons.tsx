@@ -180,3 +180,24 @@ export function Target({ size = 22, color = '#22C55E' }: P) {
     </Svg>
   );
 }
+
+export function Gear({ size = 24, color = '#6B7590', hole = '#fff' }: P & { hole?: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path
+        d="M10.3 2.5h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.5.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9-2.6-.5v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8z"
+        fill={color}
+        strokeLinejoin="round"
+      />
+      <Circle cx={12} cy={12} r={3.4} fill={hole} />
+    </Svg>
+  );
+}
+
+export function Back({ size = 24, color = '#6B7590' }: P) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path d="M15 5l-7 7 7 7" stroke={color} strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
+  );
+}

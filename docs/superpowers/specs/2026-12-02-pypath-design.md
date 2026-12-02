@@ -81,9 +81,10 @@ supply predefined stdin lines. The runner feeds `sys.stdin` from the exercise's
   practice XP.
 - `(tabs)/dev`, **Developer**: the maker's photo, bio, stats, contact links, projects,
   skills and education (public info from engabdalla.dev).
-- `(tabs)/profile`: a "Start over" card opens a confirmation sheet that restarts the course
-  (clears XP, streak, hearts and lessons; keeps name and settings). "Delete all data" also
-  removes the name and reruns setup. Also shows nickname, total XP, longest/current streak, units completed, a
+- `settings` (opened from the gear on Profile): sound effects, lesson music and vibration
+  toggles; name and daily goal; "Restart course" (confirmation sheet; clears XP, streak, hearts
+  and lessons, keeps name and settings) and "Delete all data" (also reruns setup).
+- `(tabs)/profile`: learning only, no settings. Shows nickname, total XP, longest/current streak, units completed, a
   7-day XP bar, and "Reset progress" (with a confirm dialog).
 - `lesson/[id]`: a top bar (close ✕, progress bar, hearts), one exercise, and a
   bottom "CHECK" button that is disabled until the learner gives an answer. After

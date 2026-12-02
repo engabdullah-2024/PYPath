@@ -16,8 +16,9 @@ Made by [Abdalla Ali](https://engabdalla.dev).
 - **Game features:** hearts, XP, a daily streak, a daily goal, wrong answers repeated at the end,
   practice mode, and a lesson-complete screen.
 - **Sound:** original sound effects, background music during lessons, and vibration. Each can be
-  turned off in Profile.
-- **Profile** with stats and a 7-day XP chart, and a **Developer** page.
+  turned off in Settings.
+- **Profile** with stats, a 7-day XP chart and course progress; a separate **Settings** page
+  (sound, music, vibration, name, daily goal, restart course); and a **Developer** page.
 
 ## Run it
 
