@@ -1,0 +1,210 @@
+<title>PyPath Brand</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a learning app's brand sheet, playful but tidy
+   IDEA a sticker sheet / app store page for a friendly snake-themed Python course
+   PICTURE Coily the snake large on a Py Blue band, beside the wordmark and app icon
+   COLOUR Py Blue ground band, white, Py Yellow accent, mint/coral/orange as game states
+   TYPE Nunito 900 display + Nunito text, JetBrains Mono for code
+   LAYOUT laptop: blue hero with wordmark left, Coily right; then palette, type, mascot states, UI, phone mockups. phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#F6F8FC,#16213E);--surface:light-dark(#FFFFFF,#1F2B4D);--ink:light-dark(#16213E,#F6F8FC);--muted:light-dark(#6B7590,#A3ACC7);--line:light-dark(#E3E8F2,#2E3C63);--primary:light-dark(#2F6FDB,#5B8FEA);--pshadow:light-dark(#1F4FA8,#2F5BB0);--accent:#FFD43B;--success:light-dark(#22C55E,#34D399);--danger:light-dark(#FF4D5E,#FF6B78);--streak:light-dark(#FF9F1C,#FFB347);--code:light-dark(#0F172A,#0B1224)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:6px}
+.lede{color:var(--muted);margin:0 0 24px;max-width:60ch}
+.hero{background:#2F6FDB;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.word{font-size:clamp(64px,10vw,128px);font-weight:900;letter-spacing:-.04em;line-height:.95}
+.word b{color:#FFD43B;font-weight:900}
+.hero p{font-size:clamp(18px,2vw,22px);max-width:30ch;margin:16px 0 24px;color:#DCE7FB}
+.icons{display:flex;gap:16px;align-items:end;flex-wrap:wrap}
+.icon{width:96px;height:96px;border-radius:24px;background:#FFD43B;box-shadow:0 6px 0 #D9AE12;display:grid;place-items:center}
+.icon.dark{background:#16213E;box-shadow:0 6px 0 #0B1224}
+.icon svg{width:76px;height:76px}
+.icons small{display:block;font-size:13px;color:#DCE7FB;margin-top:10px;text-align:center}
+.coilyBig{width:100%;max-width:460px;justify-self:center;aspect-ratio:1}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.sw{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.chip{height:92px;display:flex;align-items:end;padding:10px;font-weight:800;font-size:13px}
+.sw div.t{padding:10px 12px 12px}
+.sw b{display:block;font-size:16px}
+.sw span{color:var(--muted);font-size:13px;font-family:"JetBrains Mono",monospace}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+.spec{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;align-items:baseline;margin-top:14px;color:var(--muted);font-size:14px}
+.mono{font-family:"JetBrains Mono",monospace}
+pre{background:var(--code);color:#E6EDF7;border-radius:14px;padding:14px 16px;font:500 15px/1.6 "JetBrains Mono",monospace;overflow-x:auto;margin:14px 0 0}
+.kw{color:#FFD43B}.fn{color:#7FB0FF}.st{color:#5EE3A1}.cm{color:#7C89A8}
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mood{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px 12px 16px;text-align:center}
+.mood svg{width:100%;aspect-ratio:1}
+.mood b{display:block}.mood span{color:var(--muted);font-size:14px}
+.btn{display:inline-block;border:0;border-radius:16px;padding:14px 26px;font:900 16px Nunito,sans-serif;letter-spacing:.04em;color:#fff;background:var(--primary);box-shadow:0 4px 0 var(--pshadow);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--pshadow)}
+.btn.ok{background:var(--success);box-shadow:0 4px 0 #15803D}
+.btn.no{background:var(--danger);box-shadow:0 4px 0 #C8283A}
+.btn.ghost{background:var(--surface);color:var(--muted);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.stats{display:flex;gap:18px;font-weight:900;font-size:18px;flex-wrap:wrap}
+.nodes{display:flex;gap:22px;flex-wrap:wrap;align-items:end}
+.node{width:72px;height:66px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#fff;font-weight:900}
+.node.done{background:#FFD43B;box-shadow:0 6px 0 #D9AE12;color:#16213E}
+.node.cur{background:var(--primary);box-shadow:0 6px 0 var(--pshadow);animation:bob 1.6s ease-in-out infinite}
+.node.lock{background:var(--line);box-shadow:0 6px 0 color-mix(in srgb,var(--line),#000 15%);color:var(--muted)}
+.nodes figure{margin:0;text-align:center;font-size:13px;color:var(--muted)}
+.nodes figcaption{margin-top:10px}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.node.cur{animation:none}}
+.phones{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+.phone{width:300px;height:620px;border-radius:40px;background:#0B1224;padding:10px;box-shadow:0 20px 40px -24px #0B122480}
+.scr{height:100%;border-radius:32px;background:#F6F8FC;color:#16213E;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.sb{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:12px;font-weight:800}
+.top{display:flex;justify-content:space-between;padding:8px 18px 10px;font-weight:900;font-size:15px;border-bottom:2px solid #E3E8F2}
+.unit{margin:12px 14px 4px;background:#2F6FDB;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 4px 0 #1F4FA8}
+.unit small{opacity:.85;font-weight:800;font-size:12px;display:block}
+.unit b{font-size:17px}
+.path{position:relative;flex:1}
+.path .node{position:absolute;width:60px;height:56px;font-size:22px}
+.tip{position:absolute;background:#fff;border:2px solid #E3E8F2;border-radius:12px;padding:4px 10px;font-weight:900;font-size:13px;color:#2F6FDB}
+.ls{padding:12px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.bar{display:flex;align-items:center;gap:10px;font-weight:900}
+.bar i{flex:1;height:14px;border-radius:8px;background:#E3E8F2;position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0 40% 0 0;background:#22C55E;border-radius:8px}
+.q{font-weight:900;font-size:19px;line-height:1.2}
+.ls pre{margin:0;font-size:13px;padding:12px;background:#0F172A}
+.blank{display:inline-block;min-width:52px;border-bottom:2px solid #7FB0FF;text-align:center;color:#FFD43B}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.bank span{border:2px solid #E3E8F2;border-bottom-width:4px;border-radius:12px;padding:6px 12px;font:700 14px "JetBrains Mono",monospace;background:#fff}
+.bank span.used{color:transparent;background:#E3E8F2}
+.sheet{background:#D7F7E3;padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px}
+.sheet h3{color:#15803D;font-size:20px;display:flex;align-items:center;gap:8px}
+.sheet p{margin:0;color:#166534;font-size:14px;font-weight:700}
+.sheet .btn{width:100%;text-align:center;padding:12px}
+.note{color:var(--muted);font-size:14px;margin-top:18px}
+@media(max-width:820px){.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}.coilyBig{max-width:300px}.moods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="word">Py<b>Path</b></div>
+      <p>Learn Python one small step at a time, from your first print() to classes and OOP.</p>
+      <div class="icons">
+        <div><div class="icon" id="ic1"></div><small>App icon</small></div>
+        <div><div class="icon dark" id="ic2"></div><small>Dark</small></div>
+      </div>
+    </div>
+    <svg class="coilyBig" id="hero" viewBox="0 0 200 200" role="img" aria-label="Coily, the PyPath snake mascot"></svg>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2>Colors</h2>
+  <p class="lede">Built on Python's own blue and yellow. Mint, coral and orange are saved for game moments: correct, wrong and streak.</p>
+  <div class="swatches" id="sw"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div class="card">
+    <h2 style="font-size:52px">Aa Nunito</h2>
+    <p class="lede" style="margin:8px 0 0">Rounded, friendly, very readable on small screens. Used for all UI text.</p>
+    <div class="spec"><b>Title</b><span>Nunito 900 · 32px</span><b>Question</b><span>Nunito 800 · 20px</span><b>Body</b><span>Nunito 600 · 16px</span><b>Button</b><span>Nunito 900 · 16px, spaced caps</span></div>
+  </div>
+  <div class="card">
+    <h2 class="mono" style="font-size:40px;letter-spacing:-.03em">JetBrains Mono</h2>
+    <p class="lede" style="margin:8px 0 0">Every piece of code in lessons and the editor.</p>
+<pre><span class="kw">class</span> <span class="fn">Dog</span>(Animal):
+    <span class="kw">def</span> <span class="fn">speak</span>(self):
+        <span class="kw">return</span> <span class="st">"Woof!"</span>  <span class="cm"># polymorphism</span></pre>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Meet Coily</h2>
+  <p class="lede">Coily reacts to every answer: waiting, happy, sad and cheering at the end of a lesson.</p>
+  <div class="moods" id="moods"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div class="card">
+    <h3 style="font-size:22px;margin-bottom:16px">Chunky 3D buttons</h3>
+    <div class="row"><button class="btn">CHECK</button><button class="btn ok">CONTINUE</button><button class="btn no">GOT IT</button><button class="btn ghost">SKIP</button></div>
+    <p class="note">Press one: the bottom edge squishes down like a real key.</p>
+  </div>
+  <div class="card">
+    <h3 style="font-size:22px;margin-bottom:16px">Header stats</h3>
+    <div class="stats"><span style="color:var(--streak)">🔥 12</span><span style="color:var(--primary)">💎 340</span><span style="color:var(--danger)">❤️ 5</span></div>
+    <h3 style="font-size:22px;margin:22px 0 16px">Lesson nodes</h3>
+    <div class="nodes">
+      <figure><div class="node done">✓</div><figcaption>Done</figcaption></figure>
+      <figure><div class="node cur">★</div><figcaption>Current</figcaption></figure>
+      <figure><div class="node lock">🔒</div><figcaption>Locked</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>In the app</h2>
+  <p class="lede">The learning path, and a fill-in-the-blank exercise right after a correct answer.</p>
+  <div class="phones">
+    <div class="phone"><div class="scr">
+      <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="top"><span style="color:#2F6FDB">🐍 PyPath</span><span><span style="color:#FF9F1C">🔥12</span> <span style="color:#2F6FDB">💎340</span> <span style="color:#FF4D5E">❤️5</span></span></div>
+      <div class="unit"><small>UNIT 8</small><b>OOP Pillars</b></div>
+      <div class="path" id="path"></div>
+    </div></div>
+    <div class="phone"><div class="scr">
+      <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="ls">
+        <div class="bar"><span style="color:#6B7590">✕</span><i></i><span style="color:#FF4D5E">❤️4</span></div>
+        <div class="q">Complete the code so Dog inherits from Animal</div>
+<pre><span class="kw">class</span> <span class="fn">Dog</span>(<span class="blank">Animal</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name):
+        <span class="blank">super</span>().__init__(name)</pre>
+        <div class="bank"><span class="used">Animal</span><span>self</span><span class="used">super</span><span>Dog</span><span>object</span></div>
+      </div>
+      <div class="sheet"><h3>✓ Nice!</h3><p>super() runs the parent's __init__, so Dog gets name too.</p><span class="btn ok">CONTINUE</span></div>
+    </div></div>
+  </div>
+</div></section>
+
+<script>{
+const C={blue:"#2F6FDB",deep:"#1F4FA8",yel:"#FFD43B",ink:"#16213E",red:"#FF4D5E"};
+function coily(m){
+  const eyes={
+    idle:`<circle cx="118" cy="66" r="11" fill="#fff"/><circle cx="146" cy="66" r="11" fill="#fff"/><circle cx="121" cy="68" r="5.5" fill="${C.ink}"/><circle cx="149" cy="68" r="5.5" fill="${C.ink}"/><circle cx="123" cy="65" r="2" fill="#fff"/><circle cx="151" cy="65" r="2" fill="#fff"/>`,
+    happy:`<path d="M109 68q9-11 18 0M137 68q9-11 18 0" stroke="${C.ink}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+    sad:`<circle cx="118" cy="68" r="10" fill="#fff"/><circle cx="146" cy="68" r="10" fill="#fff"/><circle cx="118" cy="71" r="5" fill="${C.ink}"/><circle cx="146" cy="71" r="5" fill="${C.ink}"/><path d="M106 54l20 6M158 54l-20 6" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/><path d="M110 82q-4 9 0 12q4-3 0-12" fill="#7FB0FF"/>`,
+    cheer:`<path d="M109 70q9-12 18 0M137 70q9-12 18 0" stroke="${C.ink}" stroke-width="5" fill="none" stroke-linecap="round"/>`};
+  const mouth={idle:`<path d="M124 88q8 6 16 0" stroke="${C.ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    happy:`<path d="M120 84q12 16 24 0z" fill="${C.ink}"/><path d="M126 90q6 5 12 0" fill="${C.red}"/>`,
+    sad:`<path d="M124 93q8-7 16 0" stroke="${C.ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    cheer:`<path d="M118 84q14 20 28 0z" fill="${C.ink}"/><path d="M125 91q7 6 14 0" fill="${C.red}"/>`};
+  const extra={idle:`<path d="M132 98v10l-5 6M132 108l5 6" stroke="${C.red}" stroke-width="3" fill="none" stroke-linecap="round"/>`,happy:"",sad:"",
+    cheer:[[40,40],[170,30],[178,120],[22,110]].map(([x,y],i)=>`<path transform="translate(${x} ${y}) scale(${i%2?.8:1.1})" d="M0-10l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="${C.yel}"/>`).join("")};
+  const tilt=m==="sad"?"rotate(8 132 76)":m==="cheer"?"translate(0 -6)":"";
+  return `<ellipse cx="100" cy="184" rx="70" ry="9" fill="#0B1224" opacity=".18"/>
+  <path d="M40 172q-12-34 30-38h62q34 0 34 26t-34 18H64" stroke="${C.deep}" stroke-width="30" fill="none" stroke-linecap="round"/>
+  <path d="M40 166q-10-30 30-32h62q30 0 30 22t-30 16H64" stroke="${C.blue}" stroke-width="26" fill="none" stroke-linecap="round"/>
+  <path d="M50 160q-2-18 22-20h58q24 0 24 16" stroke="${C.yel}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="14 10"/>
+  <g transform="${tilt}"><path d="M150 140q14-40-6-60" stroke="${C.blue}" stroke-width="26" fill="none" stroke-linecap="round"/>
+  <ellipse cx="132" cy="74" rx="38" ry="33" fill="${C.blue}"/><ellipse cx="132" cy="88" rx="24" ry="14" fill="${C.yel}"/>
+  <ellipse cx="108" cy="84" rx="6" ry="4" fill="#FF8FA0" opacity=".7"/><ellipse cx="156" cy="84" rx="6" ry="4" fill="#FF8FA0" opacity=".7"/>
+  ${eyes[m]}${mouth[m]}${extra[m]}</g>`;
+}
+const head=`<svg viewBox="80 30 104 90"><ellipse cx="132" cy="74" rx="38" ry="33" fill="${C.blue}"/><ellipse cx="132" cy="88" rx="24" ry="14" fill="${C.yel}"/><circle cx="118" cy="66" r="11" fill="#fff"/><circle cx="146" cy="66" r="11" fill="#fff"/><circle cx="121" cy="68" r="5.5" fill="${C.ink}"/><circle cx="149" cy="68" r="5.5" fill="${C.ink}"/><path d="M124 88q8 6 16 0" stroke="${C.ink}" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+document.getElementById("hero").innerHTML=coily("happy");
+document.getElementById("ic1").innerHTML=head;document.getElementById("ic2").innerHTML=head;
+const moods=[["idle","Waiting","Before you answer"],["happy","Happy","Correct answer"],["sad","Sad","Wrong answer"],["cheer","Cheering","Lesson complete"]];
+document.getElementById("moods").innerHTML=moods.map(([k,n,d])=>`<div class="mood"><svg viewBox="0 0 200 200">${coily(k)}</svg><b>${n}</b><span>${d}</span></div>`).join("");
+const sw=[["Py Blue","#2F6FDB","#fff","Buttons, current lesson"],["Py Yellow","#FFD43B","#16213E","XP, done lessons, Coily"],["Mint","#22C55E","#fff","Correct"],["Coral","#FF4D5E","#fff","Wrong, hearts"],["Streak Orange","#FF9F1C","#16213E","Streak flame"],["Midnight","#16213E","#fff","Text, dark mode"],["Cloud","#F6F8FC","#16213E","Background"]];
+document.getElementById("sw").innerHTML=sw.map(([n,h,t,u])=>`<div class="sw"><div class="chip" style="background:${h};color:${t};${h==="#F6F8FC"?"border-bottom:1px solid var(--line)":""}">${u}</div><div class="t"><b>${n}</b><span>${h}</span></div></div>`).join("");
+const pts=[[110,20,"done","✓"],[60,92,"done","✓"],[118,164,"cur","★"],[170,236,"lock","🔒"],[112,308,"lock","🔒"]];
+document.getElementById("path").innerHTML=pts.map(([x,y,s,g])=>`<div class="node ${s}" style="left:${x}px;top:${y}px">${g}</div>`).join("")+`<div class="tip" style="left:188px;top:174px">START</div><svg viewBox="0 0 200 200" style="position:absolute;left:180px;top:300px;width:90px;height:90px">${coily("idle")}</svg>`;
+}</script>
