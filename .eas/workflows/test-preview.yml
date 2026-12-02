@@ -1,0 +1,30 @@
+# Fast test path (no APK build): run every check, then publish the app as an
+# Expo Update on the "preview" branch so it can be opened in Expo Go.
+name: Test and preview in Expo Go
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  checks:
+    name: Tests, typecheck, lint, content
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - name: Unit and content tests
+        run: npm test -- --ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Run every lesson answer in real Python
+        run: npm run verify:content
+
+  preview:
+    name: Publish preview update
+    needs: [checks]
+    type: update
+    params:
+      branch: preview
+      platform: android
+      message: 'Preview ${{ github.sha }}'
