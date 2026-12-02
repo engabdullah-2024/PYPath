@@ -68,7 +68,7 @@ export default function Onboarding() {
                   onPress={() => { cue('tap'); setGoal(g.xp); }}
                   accessibilityRole="radio"
                   accessibilityState={{ selected: sel }}
-                  style={[styles.goal, { backgroundColor: sel ? (t.dark ? '#22386B' : '#E5EEFC') : t.surface, borderColor: sel ? t.primary : t.line }]}
+                  style={[styles.goal, { backgroundColor: sel ? t.primarySoft : t.surface, borderColor: sel ? t.primary : t.line }]}
                 >
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.goalName, { color: sel ? t.primary : t.ink }]}>{g.name}</Text>

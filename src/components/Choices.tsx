@@ -23,7 +23,7 @@ export function Choices({ choices, selected, onSelect, mono, disabled, reveal }:
         let ink = t.ink;
         if (isSel) {
           border = t.primary;
-          bg = t.dark ? '#22386B' : '#E5EEFC';
+          bg = t.primarySoft;
           ink = t.primary;
         }
         if (reveal) {

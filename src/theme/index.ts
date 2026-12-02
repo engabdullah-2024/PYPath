@@ -1,8 +1,9 @@
-import { useColorScheme } from 'react-native';
+import { Appearance, useColorScheme } from 'react-native';
 
 const light = {
   primary: '#2F6FDB',
   primaryShadow: '#1F4FA8',
+  primarySoft: '#E5EEFC',
   accent: '#FFD43B',
   accentShadow: '#D9AE12',
   success: '#22C55E',
@@ -31,24 +32,34 @@ const dark: Theme = {
   ...light,
   primary: '#5B8FEA',
   primaryShadow: '#2F5BB0',
+  primarySoft: '#1E3260',
   success: '#34D399',
   successShadow: '#0F9F6E',
-  successSoft: '#123B2E',
+  successSoft: '#0F3527',
   successInk: '#9AF0C9',
   danger: '#FF6B78',
   dangerShadow: '#B83444',
-  dangerSoft: '#40202A',
+  dangerSoft: '#3A1C25',
   dangerInk: '#FFC2C8',
   streak: '#FFB347',
-  bg: '#16213E',
-  surface: '#1F2B4D',
-  ink: '#F6F8FC',
-  muted: '#A3ACC7',
-  line: '#2E3C63',
-  lineShadow: '#24304F',
-  code: '#0B1224',
+  bg: '#0F1729',
+  surface: '#18223B',
+  ink: '#F1F4FA',
+  muted: '#9AA4C0',
+  line: '#27334F',
+  lineShadow: '#1C2640',
+  code: '#0A1020',
   dark: true,
 };
+
+/** Apply the learner's Appearance choice to the whole app (keyboard, switches, dialogs too). */
+export function applyThemePref(pref: 'system' | 'light' | 'dark') {
+  try {
+    Appearance.setColorScheme?.(pref === 'system' ? 'unspecified' : pref);
+  } catch {
+    // not supported on this platform; the system scheme is used
+  }
+}
 
 export function useTheme(): Theme {
   return useColorScheme() === 'dark' ? dark : light;

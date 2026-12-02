@@ -39,7 +39,7 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "dark": {
-            "backgroundColor": "#16213E",
+            "backgroundColor": "#0F1729",
             "image": "./assets/images/splash-icon-dark.png"
           }
         }

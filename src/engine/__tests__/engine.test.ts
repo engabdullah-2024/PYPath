@@ -130,9 +130,9 @@ describe('progress', () => {
   });
 
   it('restarts the course but keeps name and settings', () => {
-    const p = { ...initialProgress, nickname: 'Abdalla', dailyGoal: 30, music: false, xp: 300, streak: 4, longestStreak: 9, hearts: 1, heartsLostAt: 5, completedLessons: ['u1-l1'], xpByDay: { '2026-12-01': 20 } };
+    const p = { ...initialProgress, nickname: 'Abdalla', dailyGoal: 30, music: false, theme: 'dark' as const, xp: 300, streak: 4, longestStreak: 9, hearts: 1, heartsLostAt: 5, completedLessons: ['u1-l1'], xpByDay: { '2026-12-01': 20 } };
     const r = restartCourse(p);
-    expect(r).toEqual({ ...initialProgress, nickname: 'Abdalla', dailyGoal: 30, music: false });
+    expect(r).toEqual({ ...initialProgress, nickname: 'Abdalla', dailyGoal: 30, music: false, theme: 'dark' });
   });
 
   it('sanitizes corrupt storage', () => {
@@ -142,6 +142,8 @@ describe('progress', () => {
     expect(s.hearts).toBe(5);
     expect(s.completedLessons).toEqual(['u1-l1']);
     expect(s.dailyGoal).toBe(20);
+    expect(s.theme).toBe('system');
+    expect(sanitizeProgress({ theme: 'dark' }).theme).toBe('dark');
   });
 
   it('formats local day keys', () => {

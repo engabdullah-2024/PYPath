@@ -7,7 +7,7 @@ import { LogoMark } from './LogoMark';
 // Calm, minimal palette: the logo is the only colour on screen.
 const PALETTE = {
   light: { bg: '#FFFFFF', ink: '#16213E', muted: '#8A93AB', soft: '#B4BBCC' },
-  dark: { bg: '#16213E', ink: '#F6F8FC', muted: '#8E98B5', soft: '#5B6787' },
+  dark: { bg: '#0F1729', ink: '#F1F4FA', muted: '#8E98B5', soft: '#5B6787' },
 };
 const WORD = ['P', 'y', 'P', 'a', 't', 'h'];
 const LINE = 'print("Hello, World!")';

@@ -86,7 +86,7 @@ export default function DevScreen() {
               accessibilityLabel={`${l.label}: ${l.handle}`}
               style={({ pressed }) => [styles.link, i < DEV.links.length - 1 && { borderBottomWidth: 2, borderBottomColor: t.line }, pressed && { opacity: 0.6 }]}
             >
-              <View style={[styles.linkIcon, { backgroundColor: t.dark ? '#22386B' : '#E5EEFC' }]}>
+              <View style={[styles.linkIcon, { backgroundColor: t.primarySoft }]}>
                 <l.icon size={20} color={t.primary} />
               </View>
               <View style={styles.flex}>

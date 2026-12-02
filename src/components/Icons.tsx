@@ -201,3 +201,29 @@ export function Back({ size = 24, color = '#6B7590' }: P) {
     </Svg>
   );
 }
+
+export function Sun({ size = 22, color = '#6B7590' }: P) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Circle cx={12} cy={12} r={4.5} fill={color} />
+      <Path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke={color} strokeWidth={2.2} strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+export function Moon({ size = 22, color = '#6B7590' }: P) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill={color} />
+    </Svg>
+  );
+}
+
+export function Phone({ size = 22, color = '#6B7590' }: P) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Rect x={6} y={2.5} width={12} height={19} rx={3} stroke={color} strokeWidth={2.2} fill="none" />
+      <Path d="M10.5 18h3" stroke={color} strokeWidth={2.2} strokeLinecap="round" />
+    </Svg>
+  );
+}

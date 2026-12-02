@@ -11,7 +11,7 @@ import { preloadSounds, stopMusic } from '../audio/sounds';
 import { AnimatedSplash } from '../components/AnimatedSplash';
 import { PythonProvider } from '../python/PythonProvider';
 import { useProgress } from '../store/progress';
-import { useTheme } from '../theme';
+import { applyThemePref, useTheme } from '../theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -42,6 +42,10 @@ export default function RootLayout() {
   const endIntro = useCallback(() => setIntro(false), []);
 
   const returning = useProgress((s) => s.nickname.length > 0);
+  const themePref = useProgress((s) => s.theme);
+  useEffect(() => {
+    if (hydrated) applyThemePref(themePref);
+  }, [hydrated, themePref]);
 
   useEffect(() => {
     // load sound players after the first screen is up, not during startup

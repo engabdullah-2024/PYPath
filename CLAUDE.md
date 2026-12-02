@@ -28,6 +28,8 @@ Powered by TTMCHANGE.
   Keep it short: ~1.7 s on first launch, ~0.8 s for returning users. Python and sounds load after it.
 - Audio must use `playsInSilentMode: true` (otherwise Android plays nothing when the ringer is on vibrate).
 - Settings live on their own page (`src/app/settings.tsx`), not on Profile or the path.
+- Light/dark: Settings → Appearance (System / Light / Dark) applies app-wide via
+  `Appearance.setColorScheme`. Use theme tokens (`useTheme()`), never hardcoded colors.
 
 ## Commands
 

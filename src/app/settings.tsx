@@ -6,7 +6,7 @@ import { useFeedback } from '../audio/feedback';
 import { playSound } from '../audio/sounds';
 import { Button3D } from '../components/Button3D';
 import { Coily } from '../components/Coily';
-import { Back } from '../components/Icons';
+import { Back, Moon, Phone, Sun } from '../components/Icons';
 import { RestartSheet } from '../components/RestartSheet';
 import { lessonOrder } from '../content';
 import { visibleStreak } from '../engine/progress';
@@ -14,6 +14,11 @@ import { useProgress } from '../store/progress';
 import { font, useTheme } from '../theme';
 
 const GOALS = [10, 20, 30];
+const THEMES = [
+  { key: 'system', label: 'System', Icon: Phone },
+  { key: 'light', label: 'Light', Icon: Sun },
+  { key: 'dark', label: 'Dark', Icon: Moon },
+] as const;
 
 export default function Settings() {
   const t = useTheme();
@@ -55,6 +60,26 @@ export default function Settings() {
 
       <KeyboardAvoidingView behavior="padding" style={styles.flex}>
         <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+          <Text style={[styles.h2, { color: t.ink }]}>Appearance</Text>
+          <View style={[styles.card, styles.themeRow, { backgroundColor: t.surface, borderColor: t.line }]} accessibilityRole="radiogroup">
+            {THEMES.map(({ key, label, Icon }) => {
+              const sel = p.theme === key;
+              return (
+                <Pressable
+                  key={key}
+                  onPress={() => { cue('tap'); p.setTheme(key); }}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: sel }}
+                  accessibilityLabel={`${label} theme`}
+                  style={[styles.themeOpt, { borderColor: sel ? t.primary : t.line, backgroundColor: sel ? t.primarySoft : t.bg }]}
+                >
+                  <Icon size={24} color={sel ? t.primary : t.muted} />
+                  <Text style={[styles.goalTxt, { color: sel ? t.primary : t.muted, fontSize: 14 }]}>{label}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+
           <Text style={[styles.h2, { color: t.ink }]}>Sound</Text>
           <View style={[styles.card, { backgroundColor: t.surface, borderColor: t.line, paddingVertical: 4 }]}>
             <Toggle label="Sound effects" value={p.sfx} onChange={(v) => p.setSetting('sfx', v)} />
@@ -88,7 +113,7 @@ export default function Settings() {
                     onPress={() => { cue('tap'); p.setNickname(p.nickname, g); }}
                     accessibilityRole="radio"
                     accessibilityState={{ selected: sel }}
-                    style={[styles.goal, { borderColor: sel ? t.primary : t.line, backgroundColor: sel ? (t.dark ? '#22386B' : '#E5EEFC') : t.bg }]}
+                    style={[styles.goal, { borderColor: sel ? t.primary : t.line, backgroundColor: sel ? t.primarySoft : t.bg }]}
                   >
                     <Text style={[styles.goalTxt, { color: sel ? t.primary : t.muted }]}>{g} XP</Text>
                   </Pressable>
@@ -146,5 +171,7 @@ const styles = StyleSheet.create({
   goal: { flex: 1, borderWidth: 2, borderBottomWidth: 4, borderRadius: 14, paddingVertical: 12, alignItems: 'center' },
   goalTxt: { fontFamily: font.black, fontSize: 16 },
   hint: { fontFamily: font.regular, fontSize: 13, textAlign: 'center' },
+  themeRow: { flexDirection: 'row', gap: 10 },
+  themeOpt: { flex: 1, alignItems: 'center', gap: 6, borderWidth: 2, borderBottomWidth: 4, borderRadius: 14, paddingVertical: 12 },
   restartRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
 });

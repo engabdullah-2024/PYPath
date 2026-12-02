@@ -2,6 +2,8 @@ import { MAX_HEARTS } from './session.ts';
 
 export const HEART_REFILL_MS = 4 * 60 * 60 * 1000;
 
+export type ThemePref = 'system' | 'light' | 'dark';
+
 export type Progress = {
   version: 1;
   nickname: string;
@@ -18,6 +20,7 @@ export type Progress = {
   haptics: boolean;
   sfx: boolean;
   music: boolean;
+  theme: ThemePref;
 };
 
 export const initialProgress: Progress = {
@@ -35,6 +38,7 @@ export const initialProgress: Progress = {
   haptics: true,
   sfx: true,
   music: true,
+  theme: 'system',
 };
 
 export function dayKey(d: Date): string {
@@ -134,6 +138,7 @@ export function restartCourse(p: Progress): Progress {
     haptics: p.haptics,
     sfx: p.sfx,
     music: p.music,
+    theme: p.theme,
   };
 }
 
@@ -157,5 +162,6 @@ export function sanitizeProgress(raw: unknown): Progress {
     haptics: typeof r.haptics === 'boolean' ? r.haptics : true,
     sfx: typeof r.sfx === 'boolean' ? r.sfx : true,
     music: typeof r.music === 'boolean' ? r.music : true,
+    theme: r.theme === 'light' || r.theme === 'dark' ? r.theme : 'system',
   };
 }

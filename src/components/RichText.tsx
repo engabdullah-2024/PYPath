@@ -9,7 +9,7 @@ export function RichText({ children, style }: { children: string; style?: StyleP
     <Text style={style}>
       {parts.map((p, i) =>
         p.startsWith('`') && p.endsWith('`') && p.length > 2 ? (
-          <Text key={i} style={{ fontFamily: font.monoBold, color: t.primary, backgroundColor: t.dark ? '#22386B' : '#E5EEFC' }}>
+          <Text key={i} style={{ fontFamily: font.monoBold, color: t.primary, backgroundColor: t.primarySoft }}>
             {` ${p.slice(1, -1)} `}
           </Text>
         ) : (
