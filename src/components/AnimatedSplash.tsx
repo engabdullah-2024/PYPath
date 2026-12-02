@@ -2,19 +2,21 @@ import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { font } from '../theme';
-import { LogoMark } from './LogoMark';
+import { CoilyHead } from './Coily';
 
-// Calm, minimal palette: the logo is the only colour on screen.
+// Calm, minimal palette: Coily is the only colour on screen.
 const PALETTE = {
   light: { bg: '#FFFFFF', ink: '#16213E', muted: '#8A93AB', soft: '#B4BBCC' },
   dark: { bg: '#0F1729', ink: '#F1F4FA', muted: '#8E98B5', soft: '#5B6787' },
 };
 const WORD = ['P', 'y', 'P', 'a', 't', 'h'];
 const LINE = 'print("Hello, World!")';
-// matches the native splash image (200dp wide, mark fills ~93%), so the hand-off doesn't jump
-const MARK = 186;
-const MARK_H = (MARK * 170) / 298;
+// Coily's head at the same size as the native splash image (160dp wide, head fills ~89%),
+// so the hand-off doesn't jump. CoilyHead draws the 76-unit head in a 104-unit-wide box.
+const MARK = Math.round((160 * 0.89 * 104) / 76);
+const MARK_H = MARK;
 const WORD_H = 58;
+const MARK_GAP = -10; // the head's box has empty space below it
 const LINE_H = 30;
 
 /**
@@ -25,7 +27,7 @@ const LINE_H = 30;
 export function AnimatedSplash({ quick, onReady, onDone }: { quick: boolean; onReady: () => void; onDone: () => void }) {
   const insets = useSafeAreaInsets();
   const c = PALETTE[useColorScheme() === 'dark' ? 'dark' : 'light'];
-  const groupH = MARK_H + 8 + WORD_H + (quick ? 0 : 10 + LINE_H);
+  const groupH = MARK_H + MARK_GAP + WORD_H + (quick ? 0 : 10 + LINE_H);
   const startLift = (groupH - MARK_H) / 2; // logo starts exactly centred, like the native splash
   const [pop] = useState(() => new Animated.Value(1));
   const [lift] = useState(() => new Animated.Value(startLift));
@@ -106,7 +108,7 @@ export function AnimatedSplash({ quick, onReady, onDone }: { quick: boolean; onR
       <Pressable style={StyleSheet.absoluteFill} onPress={leave} accessibilityRole="button" accessibilityHint="Skips the intro" />
       <Animated.View pointerEvents="none" style={[styles.group, { transform: [{ translateY: lift }, { scale: zoom }] }]}>
         <Animated.View style={{ transform: [{ scale: pop }] }}>
-          <LogoMark width={MARK} ink={c.ink} />
+          <CoilyHead size={MARK} />
         </Animated.View>
         <View style={styles.word}>
           {WORD.map((ch, i) => (
@@ -144,7 +146,7 @@ export function AnimatedSplash({ quick, onReady, onDone }: { quick: boolean; onR
 const styles = StyleSheet.create({
   root: { alignItems: 'center', justifyContent: 'center', zIndex: 100, elevation: 100 },
   group: { alignItems: 'center' },
-  word: { flexDirection: 'row', marginTop: 8, height: WORD_H, alignItems: 'center' },
+  word: { flexDirection: 'row', marginTop: MARK_GAP, height: WORD_H, alignItems: 'center' },
   letter: { fontFamily: font.black, fontSize: 44, letterSpacing: -1.2 },
   mono: { marginTop: 10, height: LINE_H, minWidth: 250, textAlign: 'center', fontFamily: font.mono, fontSize: 14 },
   credit: { position: 'absolute', alignItems: 'center', gap: 2 },

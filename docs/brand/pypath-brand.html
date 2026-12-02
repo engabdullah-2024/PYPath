@@ -26,8 +26,7 @@ h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:6px}
 .icons{display:flex;gap:16px;align-items:end;flex-wrap:wrap}
 .icon{width:96px;height:96px;border-radius:24px;background:#FFD43B;box-shadow:0 6px 0 #D9AE12;display:grid;place-items:center}
 .icon.dark{background:#16213E;box-shadow:0 6px 0 #0B1224}
-.icon svg{width:84px;height:48px}
-.mark{width:min(300px,72%);height:auto;display:block;margin-bottom:14px}
+.icon svg{width:76px;height:76px}
 .icons small{display:block;font-size:13px;color:#DCE7FB;margin-top:10px;text-align:center}
 .coilyBig{width:100%;max-width:460px;justify-self:center;aspect-ratio:1}
 .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
@@ -94,7 +93,6 @@ pre{background:var(--code);color:#E6EDF7;border-radius:14px;padding:14px 16px;fo
 <section class="band hero">
   <div class="wrap">
     <div>
-      <svg id="mark" class="mark" viewBox="0 0 298 170" role="img" aria-label="PyPath logo: Coily inside a code tag"></svg>
       <div class="word">Py<b>Path</b></div>
       <p>Learn Python one small step at a time, from your first print() to classes and OOP.</p>
       <div class="icons">
@@ -203,9 +201,7 @@ function coily(m){
 const head=`<svg viewBox="80 30 104 90"><ellipse cx="132" cy="74" rx="38" ry="33" fill="${C.blue}"/><ellipse cx="132" cy="88" rx="24" ry="14" fill="${C.yel}"/><circle cx="118" cy="66" r="11" fill="#fff"/><circle cx="146" cy="66" r="11" fill="#fff"/><circle cx="121" cy="68" r="5.5" fill="${C.ink}"/><circle cx="149" cy="68" r="5.5" fill="${C.ink}"/><path d="M124 88q8 6 16 0" stroke="${C.ink}" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
 document.getElementById("hero").innerHTML=coily("happy");
 const mark=(ink)=>`<path d="M62 42 L22 85 L62 128" stroke="${ink}" stroke-width="19" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(132 86) scale(1.42) translate(-132 -74)"><ellipse cx="132" cy="78" rx="38" ry="33" fill="${C.deep}"/><ellipse cx="132" cy="74" rx="38" ry="33" fill="${C.blue}"/><ellipse cx="132" cy="88" rx="24" ry="14" fill="${C.yel}"/><ellipse cx="116" cy="54" rx="9" ry="5" fill="#fff" opacity=".25"/><circle cx="118" cy="66" r="11" fill="#fff"/><circle cx="146" cy="66" r="11" fill="#fff"/><circle cx="121" cy="68" r="5.5" fill="${C.ink}"/><circle cx="149" cy="68" r="5.5" fill="${C.ink}"/><circle cx="123" cy="65" r="2" fill="#fff"/><circle cx="151" cy="65" r="2" fill="#fff"/><path d="M124 88q8 6 16 0" stroke="${C.ink}" stroke-width="4" fill="none" stroke-linecap="round"/></g><path d="M207 132 L228 38" stroke="${ink}" stroke-width="19" stroke-linecap="round"/><path d="M244 42 L276 85 L244 128" stroke="${ink}" stroke-width="19" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-const tileMark=(ink)=>`<svg viewBox="0 0 298 170">${mark(ink)}</svg>`;
-document.getElementById("mark").innerHTML=mark("#FFFFFF");
-document.getElementById("ic1").innerHTML=tileMark(C.ink);document.getElementById("ic2").innerHTML=tileMark("#F6F8FC");
+document.getElementById("ic1").innerHTML=head;document.getElementById("ic2").innerHTML=head;
 const moods=[["idle","Waiting","Before you answer"],["happy","Happy","Correct answer"],["sad","Sad","Wrong answer"],["cheer","Cheering","Lesson complete"]];
 document.getElementById("moods").innerHTML=moods.map(([k,n,d])=>`<div class="mood"><svg viewBox="0 0 200 200">${coily(k)}</svg><b>${n}</b><span>${d}</span></div>`).join("");
 const sw=[["Py Blue","#2F6FDB","#fff","Buttons, current lesson"],["Py Yellow","#FFD43B","#16213E","XP, done lessons, Coily"],["Mint","#22C55E","#fff","Correct"],["Coral","#FF4D5E","#fff","Wrong, hearts"],["Streak Orange","#FF9F1C","#16213E","Streak flame"],["Midnight","#16213E","#fff","Text, dark mode"],["Cloud","#F6F8FC","#16213E","Background"]];

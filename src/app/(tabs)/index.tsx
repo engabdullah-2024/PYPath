@@ -4,8 +4,7 @@ import { Animated, ScrollView, StyleSheet, Text, View, type LayoutChangeEvent, t
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFeedback } from '../../audio/feedback';
 import { Button3D } from '../../components/Button3D';
-import { Coily } from '../../components/Coily';
-import { LogoMark } from '../../components/LogoMark';
+import { Coily, CoilyHead } from '../../components/Coily';
 import { PathNode } from '../../components/PathNode';
 import { useEnter } from '../../components/motion';
 import { StatPill } from '../../components/Stats';
@@ -60,7 +59,7 @@ export default function PathScreen() {
     <SafeAreaView edges={['top']} style={[styles.flex, { backgroundColor: t.bg }]}>
       <View style={[styles.top, { borderBottomColor: t.line, backgroundColor: t.bg }]}>
         <View style={styles.brand}>
-          <LogoMark width={50} ink={t.ink} />
+          <CoilyHead size={30} />
           <Text style={[styles.brandTxt, { color: t.primary }]}>PyPath</Text>
         </View>
         <View style={styles.stats}>
@@ -156,7 +155,7 @@ function PopIn({ style, children }: { style: React.ComponentProps<typeof Animate
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: 2 },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   brandTxt: { fontFamily: font.black, fontSize: 20, letterSpacing: -0.4 },
   stats: { flexDirection: 'row', gap: 14 },
   content: { padding: 16, paddingBottom: 40 },
