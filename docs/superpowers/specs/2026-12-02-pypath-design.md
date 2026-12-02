@@ -68,6 +68,10 @@ supply predefined stdin lines. The runner feeds `sys.stdin` from the exercise's
 
 ### Screens (Expo Router)
 
+- **Launch intro:** a minimal white (Midnight in dark mode) screen. Coily hops, "PyPath"
+  pops in letter by letter, `>>> print("Hello, World!")` types out, with "Powered by
+  TTMCHANGE" at the bottom. Tap to skip; shortened when reduce motion is on.
+
 - `onboarding` (first launch only): Coily says hello, the learner enters a nickname,
   and picks a daily goal (10/20/30 XP).
 - `(tabs)/index`, **Path**: header shows 🔥 streak, 💎 XP and ❤️ hearts. Below it is a
@@ -77,7 +81,9 @@ supply predefined stdin lines. The runner feeds `sys.stdin` from the exercise's
   practice XP.
 - `(tabs)/dev`, **Developer**: the maker's photo, bio, stats, contact links, projects,
   skills and education (public info from engabdalla.dev).
-- `(tabs)/profile`: nickname, total XP, longest/current streak, units completed, a
+- `(tabs)/profile`: a "Start over" card opens a confirmation sheet that restarts the course
+  (clears XP, streak, hearts and lessons; keeps name and settings). "Delete all data" also
+  removes the name and reruns setup. Also shows nickname, total XP, longest/current streak, units completed, a
   7-day XP bar, and "Reset progress" (with a confirm dialog).
 - `lesson/[id]`: a top bar (close ✕, progress bar, hearts), one exercise, and a
   bottom "CHECK" button that is disabled until the learner gives an answer. After

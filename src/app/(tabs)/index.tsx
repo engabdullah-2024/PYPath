@@ -1,11 +1,12 @@
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Animated, ScrollView, StyleSheet, Text, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFeedback } from '../../audio/feedback';
 import { Button3D } from '../../components/Button3D';
 import { Coily, CoilyHead } from '../../components/Coily';
 import { PathNode } from '../../components/PathNode';
+import { useEnter } from '../../components/motion';
 import { StatPill } from '../../components/Stats';
 import { lessonOrder, unitColors, units } from '../../content';
 import { lessonStatuses, visibleStreak } from '../../engine/progress';
@@ -95,7 +96,7 @@ export default function PathScreen() {
                         />
                       </View>
                       {isOpen && (
-                        <View style={[styles.pop, { backgroundColor: status === 'locked' ? t.surface : c.bg, borderColor: status === 'locked' ? t.line : c.shadow }]}>
+                        <PopIn style={[styles.pop, { backgroundColor: status === 'locked' ? t.surface : c.bg, borderColor: status === 'locked' ? t.line : c.shadow }]}>
                           <Text style={[styles.popTitle, { color: status === 'locked' ? t.ink : c.ink }]}>{lesson.title}</Text>
                           <Text style={[styles.popDesc, { color: status === 'locked' ? t.muted : c.ink }]}>
                             {status === 'locked' ? 'Finish the lessons above to unlock this one.' : lesson.description}
@@ -111,7 +112,7 @@ export default function PathScreen() {
                               }}
                             />
                           )}
-                        </View>
+                        </PopIn>
                       )}
                     </View>
                   );
@@ -135,6 +136,12 @@ export default function PathScreen() {
       </ScrollView>
     </SafeAreaView>
   );
+}
+
+function PopIn({ style, children }: { style: React.ComponentProps<typeof Animated.View>['style']; children: ReactNode }) {
+  const enter = useEnter();
+  useEffect(() => enter.start(), [enter]);
+  return <Animated.View style={[style, enter.style]}>{children}</Animated.View>;
 }
 
 const styles = StyleSheet.create({

@@ -125,6 +125,18 @@ export function lessonStatuses(orderedIds: string[], completed: string[]): Recor
   return out;
 }
 
+/** Start the course over: clears learning progress, keeps name, goal and settings. */
+export function restartCourse(p: Progress): Progress {
+  return {
+    ...initialProgress,
+    nickname: p.nickname,
+    dailyGoal: p.dailyGoal,
+    haptics: p.haptics,
+    sfx: p.sfx,
+    music: p.music,
+  };
+}
+
 /** Merge persisted data safely; anything malformed falls back to defaults. */
 export function sanitizeProgress(raw: unknown): Progress {
   if (!raw || typeof raw !== 'object') return initialProgress;

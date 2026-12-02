@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import {
-  completeLesson, initialProgress, refillHearts, sanitizeProgress, setHearts, type Progress,
+  completeLesson, initialProgress, restartCourse, refillHearts, sanitizeProgress, setHearts, type Progress,
 } from '../engine/progress';
 
 type Actions = {
@@ -15,6 +15,7 @@ type Actions = {
   refill: () => void;
   setSetting: (key: 'haptics' | 'sfx' | 'music', value: boolean) => void;
   reset: () => void;
+  restart: () => void;
 };
 
 export const useProgress = create<Progress & Actions>()(
@@ -35,6 +36,7 @@ export const useProgress = create<Progress & Actions>()(
       },
       setSetting: (key, value) => set({ [key]: value } as Partial<Progress>),
       reset: () => set({ ...initialProgress }),
+      restart: () => set(restartCourse(pick(get()))),
     }),
     {
       name: 'pypath/progress',

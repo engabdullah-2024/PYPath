@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import { Alert, BackHandler, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Animated, BackHandler, Easing, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFeedback } from '../../audio/feedback';
 import { startMusic, stopMusic } from '../../audio/sounds';
@@ -9,6 +9,8 @@ import { Choices } from '../../components/Choices';
 import { CodeBlock } from '../../components/CodeBlock';
 import { CodeEditor } from '../../components/CodeEditor';
 import { Coily } from '../../components/Coily';
+import { Confetti } from '../../components/Confetti';
+import { useEnter, usePop, useShake } from '../../components/motion';
 import { FeedbackSheet } from '../../components/FeedbackSheet';
 import { Bolt, Close, Flame, Heart, Play, Target } from '../../components/Icons';
 import { OutputPanel } from '../../components/OutputPanel';
@@ -61,6 +63,13 @@ function LessonRun({ steps, lessonId, practice }: { steps: Step[]; lessonId: str
     else startMusic(music);
   }, [music, s.phase, noHeartsAtStart]);
   useEffect(() => () => stopMusic(), []);
+
+  const heartPop = usePop();
+  const lastHearts = useRef(s.hearts);
+  useEffect(() => {
+    if (s.hearts < lastHearts.current) heartPop.pop();
+    lastHearts.current = s.hearts;
+  }, [s.hearts, heartPop]);
 
   // keep hearts saved so leaving early still costs them
   useEffect(() => {
@@ -131,7 +140,9 @@ function LessonRun({ steps, lessonId, practice }: { steps: Step[]; lessonId: str
           <Text style={[styles.practice, { color: t.accentShadow }]}>Practice</Text>
         ) : (
           <View style={styles.hearts} accessibilityLabel={`${s.hearts} hearts left`}>
-            <Heart size={24} color={t.danger} />
+            <Animated.View style={heartPop.style}>
+              <Heart size={24} color={t.danger} />
+            </Animated.View>
             <Text style={[styles.heartsTxt, { color: t.danger }]}>{s.hearts}</Text>
           </View>
         )}
@@ -194,6 +205,11 @@ function StepView({ step, seed, retry, feedback, onAnswer, onContinue, onSkip }:
   const [running, setRunning] = useState(false);
   const [graded, setGraded] = useState<{ correct: boolean; expected: string; reason: string | null } | null>(null);
   const busy = useRef(false);
+  const { style: shakeStyle, shake } = useShake();
+  const answer = (correct: boolean) => {
+    if (!correct) shake();
+    onAnswer(correct);
+  };
 
   const choiceList = step.type === 'mcq' || (step.type === 'output' && !('typed' in step)) ? step.choices : null;
   const order = useMemo(() => (choiceList ? shuffleOrder(choiceList.length, step.id) : []), [choiceList, step.id]);
@@ -214,7 +230,7 @@ function StepView({ step, seed, retry, feedback, onAnswer, onContinue, onSkip }:
 
   const check = async () => {
     if (step.type === 'learn' || feedback || busy.current) return;
-    let answer: Answer;
+    let given: Answer;
     if (step.type === 'code') {
       busy.current = true;
       setRunning(true);
@@ -227,18 +243,18 @@ function StepView({ step, seed, retry, feedback, onAnswer, onContinue, onSkip }:
       }
       setRun(r);
       if (r.error?.type === 'EngineError') return; // engine not ready: not the learner's fault
-      answer = { kind: 'code', run: r };
-      const g = grade(step, answer);
+      given = { kind: 'code', run: r };
+      const g = grade(step, given);
       setGraded({ ...g, reason: g.correct ? null : codeFailureReason(step, r) });
-      onAnswer(g.correct);
+      answer(g.correct);
       return;
     }
-    if (choiceList) answer = { kind: 'choice', index: choice === null ? -1 : order[choice] };
-    else if (step.type === 'fill') answer = { kind: 'fill', chips: slots.map((c) => (c === null ? '' : step.bank[c])) };
-    else answer = { kind: 'typed', text: typed };
-    const g = grade(step, answer);
+    if (choiceList) given = { kind: 'choice', index: choice === null ? -1 : order[choice] };
+    else if (step.type === 'fill') given = { kind: 'fill', chips: slots.map((c) => (c === null ? '' : step.bank[c])) };
+    else given = { kind: 'typed', text: typed };
+    const g = grade(step, given);
     setGraded({ ...g, reason: null });
-    onAnswer(g.correct);
+    answer(g.correct);
   };
 
   const pickChip = (i: number) => {
@@ -276,7 +292,7 @@ function StepView({ step, seed, retry, feedback, onAnswer, onContinue, onSkip }:
             {step.code ? <CodeBlock code={step.code} /> : null}
           </View>
         ) : (
-          <View style={{ gap: 14 }}>
+          <Animated.View style={[{ gap: 14 }, shakeStyle]}>
             {header && <Text style={[styles.kicker, { color: retry ? t.streak : t.primary }]}>{header}</Text>}
             <RichText style={[styles.prompt, { color: t.ink }]}>{step.prompt}</RichText>
 
@@ -348,7 +364,7 @@ function StepView({ step, seed, retry, feedback, onAnswer, onContinue, onSkip }:
                 )}
               </>
             )}
-          </View>
+          </Animated.View>
         )}
       </ScrollView>
 
@@ -404,26 +420,38 @@ function Complete({ xp, accuracy, streakUp, practice }: { xp: number; accuracy: 
       <Coily mood="cheer" size={190} />
       <Text style={[styles.bigTitle, { color: t.accentShadow }]}>{practice ? 'Practice complete' : 'Lesson complete'}</Text>
       <View style={styles.cards}>
-        <ResultCard color={t.accent} ink="#16213E" label="Total XP" value={`+${xp}`} icon={<Bolt size={22} color="#16213E" />} />
-        <ResultCard color={t.success} ink="#fff" label="Accuracy" value={`${accuracy}%`} icon={<Target size={22} color="#fff" />} />
-        {streakUp && <ResultCard color={t.streak} ink="#16213E" label="Streak" value={`${streak} day${streak === 1 ? '' : 's'}`} icon={<Flame size={22} color="#16213E" />} />}
+        <ResultCard delay={250} color={t.accent} ink="#16213E" label="Total XP" count={xp} prefix="+" icon={<Bolt size={22} color={t.accentShadow} />} />
+        <ResultCard delay={420} color={t.success} ink="#fff" label="Accuracy" count={accuracy} suffix="%" icon={<Target size={22} color={t.success} />} />
+        {streakUp && <ResultCard delay={590} color={t.streak} ink="#16213E" label="Streak" count={streak} suffix={streak === 1 ? ' day' : ' days'} icon={<Flame size={22} color={t.streak} />} />}
       </View>
       {practice && <Text style={[styles.note, { color: t.muted, textAlign: 'center' }]}>Your hearts are full again.</Text>}
       <Button3D label="Continue" onPress={() => router.back()} style={styles.wide} />
+      <Confetti />
     </SafeAreaView>
   );
 }
 
-function ResultCard({ color, ink, label, value, icon }: { color: string; ink: string; label: string; value: string; icon: React.ReactNode }) {
+type ResultCardProps = { color: string; ink: string; label: string; count: number; prefix?: string; suffix?: string; icon: React.ReactNode; delay: number };
+
+function ResultCard({ color, ink, label, count, prefix = '', suffix = '', icon, delay }: ResultCardProps) {
   const t = useTheme();
+  const enter = useEnter(delay);
+  const [shown, setShown] = useState(0);
+  const [n] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    enter.start();
+    const id = n.addListener(({ value }) => setShown(Math.round(value)));
+    Animated.timing(n, { toValue: count, duration: 900, delay: delay + 150, easing: Easing.out(Easing.cubic), useNativeDriver: false }).start();
+    return () => n.removeListener(id);
+  }, [count, delay, enter, n]);
   return (
-    <View style={[styles.rcard, { borderColor: color, backgroundColor: color }]}>
+    <Animated.View style={[styles.rcard, { borderColor: color, backgroundColor: color }, enter.style]}>
       <Text style={[styles.rlabel, { color: ink }]}>{label}</Text>
       <View style={[styles.rbody, { backgroundColor: t.surface }]}>
         {icon && <View style={{ opacity: 0.9 }}>{icon}</View>}
-        <Text style={[styles.rvalue, { color: t.ink }]}>{value}</Text>
+        <Text style={[styles.rvalue, { color: t.ink }]}>{`${prefix}${shown}${suffix}`}</Text>
       </View>
-    </View>
+    </Animated.View>
   );
 }
 

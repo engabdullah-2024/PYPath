@@ -4,10 +4,11 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { AppState } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { preloadSounds, stopMusic } from '../audio/sounds';
+import { AnimatedSplash } from '../components/AnimatedSplash';
 import { PythonProvider } from '../python/PythonProvider';
 import { useProgress } from '../store/progress';
 import { useTheme } from '../theme';
@@ -33,9 +34,12 @@ export default function RootLayout() {
   const hydrated = useHydrated();
   const ready = (fontsLoaded || !!fontError) && hydrated;
 
-  useEffect(() => {
-    if (ready) SplashScreen.hideAsync().catch(() => {});
-  }, [ready]);
+  const [intro, setIntro] = useState(true);
+  // hide the native splash only once the animated intro is on screen, so there is no flash
+  const hideNative = useCallback(() => {
+    SplashScreen.hideAsync().catch(() => {});
+  }, []);
+  const endIntro = useCallback(() => setIntro(false), []);
 
   useEffect(() => {
     preloadSounds();
@@ -57,6 +61,7 @@ export default function RootLayout() {
           <Stack.Screen name="onboarding" options={{ animation: 'fade' }} />
           <Stack.Screen name="lesson/[id]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
         </Stack>
+        {intro && <AnimatedSplash onReady={hideNative} onDone={endIntro} />}
       </PythonProvider>
     </SafeAreaProvider>
   );

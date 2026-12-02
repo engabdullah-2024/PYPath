@@ -2,7 +2,7 @@ import { grade, codeFailureReason } from '../check';
 import { startSession, sessionReducer, currentIndex, progressFraction } from '../session';
 import {
   completeLesson, initialProgress, lessonStatuses, refillHearts, setHearts, visibleStreak,
-  sanitizeProgress, dayKey, HEART_REFILL_MS, msUntilRefill,
+  sanitizeProgress, dayKey, restartCourse, HEART_REFILL_MS, msUntilRefill,
 } from '../progress';
 import type { Step } from '../../content/schema';
 
@@ -127,6 +127,12 @@ describe('progress', () => {
     expect(lessonStatuses(['a', 'b', 'c'], [])).toEqual({ a: 'current', b: 'locked', c: 'locked' });
     expect(lessonStatuses(['a', 'b', 'c'], ['a'])).toEqual({ a: 'done', b: 'current', c: 'locked' });
     expect(lessonStatuses(['a', 'b', 'c'], ['a', 'b', 'c'])).toEqual({ a: 'done', b: 'done', c: 'done' });
+  });
+
+  it('restarts the course but keeps name and settings', () => {
+    const p = { ...initialProgress, nickname: 'Abdalla', dailyGoal: 30, music: false, xp: 300, streak: 4, longestStreak: 9, hearts: 1, heartsLostAt: 5, completedLessons: ['u1-l1'], xpByDay: { '2026-12-01': 20 } };
+    const r = restartCourse(p);
+    expect(r).toEqual({ ...initialProgress, nickname: 'Abdalla', dailyGoal: 30, music: false });
   });
 
   it('sanitizes corrupt storage', () => {

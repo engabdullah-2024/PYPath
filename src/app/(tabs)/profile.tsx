@@ -1,9 +1,13 @@
+import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { Button3D } from '../../components/Button3D';
 import { Bolt, Flame, Gem, Target } from '../../components/Icons';
 import { ProgressBar } from '../../components/ProgressBar';
+import { RestartSheet } from '../../components/RestartSheet';
+import { Coily } from '../../components/Coily';
+import { useFeedback } from '../../audio/feedback';
 import { unitColors, units } from '../../content';
 import { dayKey, visibleStreak } from '../../engine/progress';
 import { useProgress } from '../../store/progress';
@@ -24,10 +28,18 @@ export default function Profile() {
   const done = new Set(p.completedLessons);
   const totalLessons = units.reduce((n, u) => n + u.lessons.length, 0);
 
-  const reset = () =>
-    Alert.alert('Reset all progress?', 'This deletes your XP, streak and finished lessons on this phone. You cannot undo it.', [
+  const cue = useFeedback();
+  const [askRestart, setAskRestart] = useState(false);
+  const restart = () => {
+    setAskRestart(false);
+    p.restart();
+    cue('tap');
+    router.navigate('/');
+  };
+  const eraseAll = () =>
+    Alert.alert('Delete all data?', 'This removes your name, settings and all progress from this phone, then starts setup again.', [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Reset', style: 'destructive', onPress: () => { p.reset(); router.replace('/onboarding'); } },
+      { text: 'Delete', style: 'destructive', onPress: () => { p.reset(); router.replace('/onboarding'); } },
     ]);
 
   return (
@@ -93,8 +105,26 @@ export default function Profile() {
           <Toggle label="Vibration" value={p.haptics} onChange={(v) => p.setSetting('haptics', v)} last />
         </View>
 
-        <Button3D label="Reset progress" variant="ghost" onPress={reset} />
+        <Text style={[styles.h2, { color: t.ink }]}>Start over</Text>
+        <View style={[styles.card, { backgroundColor: t.surface, borderColor: t.line }]}>
+          <View style={styles.restartRow}>
+            <Coily mood="idle" size={64} />
+            <Text style={[styles.restartTxt, { color: t.muted }]}>
+              Want a fresh start? Restart the course from lesson 1. Your name and settings stay.
+            </Text>
+          </View>
+          <Button3D label="Restart course" variant="danger" onPress={() => { cue('tap'); setAskRestart(true); }} />
+          <Button3D label="Delete all data" variant="ghost" compact onPress={eraseAll} />
+        </View>
       </ScrollView>
+      <RestartSheet
+        visible={askRestart}
+        xp={p.xp}
+        lessons={done.size}
+        streak={visibleStreak(p, now)}
+        onCancel={() => setAskRestart(false)}
+        onConfirm={restart}
+      />
     </SafeAreaView>
   );
 }
@@ -143,5 +173,7 @@ const styles = StyleSheet.create({
   colTrack: { flex: 1, width: '70%', borderRadius: 8, justifyContent: 'flex-end', overflow: 'hidden' },
   colLbl: { fontFamily: font.bold, fontSize: 12 },
   unit: { fontFamily: font.bold, fontSize: 16, flexShrink: 1 },
+  restartRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  restartTxt: { flex: 1, fontFamily: font.regular, fontSize: 15, lineHeight: 21 },
   toggle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 10 },
 });
