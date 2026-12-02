@@ -49,6 +49,8 @@ function LessonRun({ steps, lessonId, practice }: { steps: Step[]; lessonId: str
   const music = useProgress((s) => s.music);
   const saveHearts = useProgress((s) => s.saveHearts);
   const finishLesson = useProgress((s) => s.finishLesson);
+  const { warmUp } = usePython();
+  useEffect(() => warmUp(), [warmUp]);
   const reducer = useMemo(() => sessionReducer(steps), [steps]);
   const [s, dispatch] = useReducer(reducer, undefined, () => startSession(steps, useProgress.getState().hearts, practice));
   const [result, setResult] = useState<{ xp: number; streakUp: boolean } | null>(null);

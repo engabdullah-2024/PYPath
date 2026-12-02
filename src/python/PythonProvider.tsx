@@ -27,12 +27,14 @@ const WebView = RNWebView as unknown as React.ComponentType<WebViewLikeProps>;
 
 const LOCAL_RUNNER = 'file:///android_asset/pyodide/runner.html';
 const BOOT_TIMEOUT_MS = 45_000;
+/** Start the engine after the app is on screen so it doesn't slow down launch. */
+const ARM_DELAY_MS = 2_500;
 export const RUN_TIMEOUT_MS = 5_000;
 
 export type PythonStatus = 'loading' | 'ready' | 'failed';
 
 type RunOptions = { stdin?: readonly string[]; tests?: string };
-type Ctx = { status: PythonStatus; run: (code: string, o?: RunOptions) => Promise<RunResult>; retry: () => void };
+type Ctx = { status: PythonStatus; run: (code: string, o?: RunOptions) => Promise<RunResult>; retry: () => void; warmUp: () => void };
 
 const PythonContext = createContext<Ctx | null>(null);
 
@@ -50,6 +52,12 @@ export function PythonProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<'local' | 'cdn'>('local');
   const [generation, setGeneration] = useState(0);
   const [status, setStatus] = useState<PythonStatus>('loading');
+  const [armed, setArmed] = useState(false);
+  const warmUp = useCallback(() => setArmed(true), []);
+  useEffect(() => {
+    const t = setTimeout(() => setArmed(true), ARM_DELAY_MS);
+    return () => clearTimeout(t);
+  }, []);
   const webRef = useRef<WebViewHandle>(null);
   const pending = useRef<{ id: number; resolve: (r: RunResult) => void; timer: ReturnType<typeof setTimeout> } | null>(null);
   const nextId = useRef(1);
@@ -70,10 +78,10 @@ export function PythonProvider({ children }: { children: ReactNode }) {
 
   // boot watchdog
   useEffect(() => {
-    if (status !== 'loading') return;
+    if (!armed || status !== 'loading') return;
     const t = setTimeout(fail, BOOT_TIMEOUT_MS);
     return () => clearTimeout(t);
-  }, [status, generation, fail]);
+  }, [armed, status, generation, fail]);
 
   const settle = useCallback((r: RunResult) => {
     const p = pending.current;
@@ -134,12 +142,12 @@ export function PythonProvider({ children }: { children: ReactNode }) {
     if (pending.current) clearTimeout(pending.current.timer);
   }, []);
 
-  const value = useMemo(() => ({ status, run, retry }), [status, run, retry]);
+  const value = useMemo(() => ({ status, run, retry, warmUp }), [status, run, retry, warmUp]);
 
   return (
     <PythonContext.Provider value={value}>
       {children}
-      {Platform.OS !== 'web' && (
+      {Platform.OS !== 'web' && armed && (
         <View style={styles.hidden} pointerEvents="none">
           <WebView
             key={`${mode}-${generation}`}

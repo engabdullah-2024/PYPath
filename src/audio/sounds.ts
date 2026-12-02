@@ -18,10 +18,17 @@ let players: Partial<Record<SoundName, AudioPlayer>> = {};
 let music: AudioPlayer | null = null;
 let configured = false;
 
+// Play through media volume even when the ringer is on vibrate/silent, like games do.
+// (With playsInSilentMode: false, expo-audio on Android drops every sound unless the
+// ringer is in normal mode, so most phones heard nothing.)
+const AUDIO_MODE = { playsInSilentMode: true, interruptionMode: 'mixWithOthers', shouldPlayInBackground: false } as const;
+
 function configure() {
   if (configured) return;
   configured = true;
-  setAudioModeAsync({ playsInSilentMode: false, interruptionMode: 'mixWithOthers' }).catch(() => {});
+  setAudioModeAsync(AUDIO_MODE).catch(() => {
+    configured = false; // try again on the next sound
+  });
 }
 
 function player(name: SoundName): AudioPlayer | null {

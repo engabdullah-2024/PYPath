@@ -21,8 +21,12 @@ Powered by TTMCHANGE.
 - Brand sheet: `docs/brand/pypath-brand.html`. Spec: `docs/superpowers/specs/`.
 - Colors: Py Blue `#2F6FDB`, Py Yellow `#FFD43B`, Mint `#22C55E`, Coral `#FF4D5E`,
   Orange `#FF9F1C`, Midnight `#16213E`, Cloud `#F6F8FC`. Fonts: Nunito + JetBrains Mono.
+- Logo mark: Coily's head inside a code tag `< Coily />` (`src/components/LogoMark.tsx`; icons and
+  splash images come from the same geometry in `scripts/gen-icons.cjs`).
 - Mascot: Coily (`src/components/Coily.tsx`). Use vector icons (`Icons.tsx`), never emoji.
-- Splash: minimal white (Midnight in dark mode); Coily is the only color; "Powered by TTMCHANGE".
+- Splash: minimal white (Midnight in dark mode); the logo is the only color; "Powered by TTMCHANGE".
+  Keep it short: ~1.7 s on first launch, ~0.8 s for returning users. Python and sounds load after it.
+- Audio must use `playsInSilentMode: true` (otherwise Android plays nothing when the ringer is on vibrate).
 - Settings live on their own page (`src/app/settings.tsx`), not on Profile or the path.
 
 ## Commands

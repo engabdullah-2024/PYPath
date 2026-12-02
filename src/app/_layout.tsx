@@ -41,13 +41,19 @@ export default function RootLayout() {
   }, []);
   const endIntro = useCallback(() => setIntro(false), []);
 
+  const returning = useProgress((s) => s.nickname.length > 0);
+
   useEffect(() => {
-    preloadSounds();
+    // load sound players after the first screen is up, not during startup
+    const t = setTimeout(preloadSounds, 1500);
     const sub = AppState.addEventListener('change', (s) => {
       if (s === 'active') useProgress.getState().refill();
       else stopMusic();
     });
-    return () => sub.remove();
+    return () => {
+      clearTimeout(t);
+      sub.remove();
+    };
   }, []);
 
   if (!ready) return null;
@@ -62,7 +68,7 @@ export default function RootLayout() {
           <Stack.Screen name="settings" />
           <Stack.Screen name="lesson/[id]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
         </Stack>
-        {intro && <AnimatedSplash onReady={hideNative} onDone={endIntro} />}
+        {intro && <AnimatedSplash quick={returning} onReady={hideNative} onDone={endIntro} />}
       </PythonProvider>
     </SafeAreaProvider>
   );

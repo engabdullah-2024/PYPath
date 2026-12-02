@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFeedback } from '../audio/feedback';
+import { playSound } from '../audio/sounds';
 import { Button3D } from '../components/Button3D';
 import { Coily } from '../components/Coily';
 import { Back } from '../components/Icons';
@@ -60,6 +61,8 @@ export default function Settings() {
             <Toggle label="Lesson music" value={p.music} onChange={(v) => p.setSetting('music', v)} />
             <Toggle label="Vibration" value={p.haptics} onChange={(v) => p.setSetting('haptics', v)} last />
           </View>
+          <Button3D label="Test sound" variant="ghost" compact onPress={() => playSound('correct', true)} />
+          <Text style={[styles.hint, { color: t.muted }]}>{"Sounds use your phone's media volume."}</Text>
 
           <Text style={[styles.h2, { color: t.ink }]}>You</Text>
           <View style={[styles.card, { backgroundColor: t.surface, borderColor: t.line }]}>
@@ -142,5 +145,6 @@ const styles = StyleSheet.create({
   goals: { flexDirection: 'row', gap: 10 },
   goal: { flex: 1, borderWidth: 2, borderBottomWidth: 4, borderRadius: 14, paddingVertical: 12, alignItems: 'center' },
   goalTxt: { fontFamily: font.black, fontSize: 16 },
+  hint: { fontFamily: font.regular, fontSize: 13, textAlign: 'center' },
   restartRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
 });
