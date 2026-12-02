@@ -56,6 +56,18 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "owner": "engabdullah2025",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/9b1e4bb3-da2c-4198-adcd-e58623e2ab83"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "9b1e4bb3-da2c-4198-adcd-e58623e2ab83"
+      }
     }
   }
 }

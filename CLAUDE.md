@@ -6,6 +6,7 @@ Powered by TTMCHANGE.
 
 ## Rules from the owner (always follow)
 
+- **Expo:** project `@engabdullah2025/pypath` (ID `9b1e4bb3-da2c-4198-adcd-e58623e2ab83`).
 - **GitHub:** the only repository for this project is
   https://github.com/engabdullah-2024/PYPath. Never read, create, change or push to any other
   repository on the owner's GitHub account.
